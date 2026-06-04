@@ -1,0 +1,24 @@
+# ============================================================
+# JavaSprint 前端 Dockerfile (多阶段构建)
+# ============================================================
+
+# ---- Stage 1: Node 编译 ----
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package.json ./
+# 使用国内镜像加速 (可选)
+# RUN npm config set registry https://registry.npmmirror.com
+RUN npm install
+COPY . .
+RUN npm run build
+
+# ---- Stage 2: Nginx 提供静态服务 ----
+FROM nginx:1.27-alpine
+# 复制构建产物
+COPY --from=builder /app/dist /usr/share/nginx/html
+# 复制 Nginx 配置
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,20 @@
+# ============================================================
+# JavaSprint Docker 环境配置
+# 服务名使用 docker-compose 中的 service name
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:mysql://mysql:3306/javasprint?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: chenxien
+    password: chenxien123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: redis
+      port: 6379
+      password:
+      timeout: 3000ms
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
